@@ -1,6 +1,9 @@
 # 조수 하루의 3차원 실험실 EP.08 — 박사의 과제: 최적화 연습
 
-박사가 부마다 과제 카드를 내주고, 인턴 시아·모아가 하루 실험실에서 직접 굴려 보는 최적화 연습 6부작입니다. (제작 중)
+박사가 부마다 과제 카드를 내주고, 인턴 시아·모아가 하루 실험실에서 직접 굴려 보는 최적화 연습 6부작입니다.
+
+- 1부 기울기 나침반: `index.html` (공개 준비 · 표지와 만화는 임시본, Genspark 그림으로 교체 예정)
+- 2~6부: 준비 중
 
 | 부 | 제목 | 핵심 숫자 (재현 코드 출력) |
 |---|---|---|
@@ -13,9 +16,21 @@
 
 ## 폴더
 
+- `index.html` — 1부 페이지 (2~6부는 `partN/index.html`)
+- `tools/build_page.py` — 틀(`page_template.html`) + 머리글(`header.py`) + 장면(`scenes_partN.js`) + 대사(`data/haru_lines_partN.json`) → 페이지
+- `tools/sprites.py` — 캐릭터 팩 → `data/sprites.json`
+
 - `tools/experiment.py` — 실험 재현(시드 2026). `python3 tools/experiment.py` → `data/opt_run.json`
 - `docs/haru3d_optimization_plan.md` — 구성안
 - `docs/genspark_prompts.md` — 표지·만화 이미지 프롬프트
+
+## 다시 만들기
+
+```
+python3 tools/experiment.py   # data/opt_run.json
+python3 tools/sprites.py      # ../fruitfly-lab-expressions 필요
+python3 tools/build_page.py   # index.html (+ 대사 파일이 있는 부)
+```
 
 ## 출처
 
