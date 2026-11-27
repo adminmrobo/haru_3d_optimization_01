@@ -1,12 +1,12 @@
-# EP.07 최적화 연습 — Genspark 이미지 프롬프트
+# EP.08 최적화 연습 — Genspark 이미지 프롬프트
 
-표지 1장 + 부별 만화 4장 × 6부 = 25장. 모두 16:9, 16비트 RPG 픽셀아트, **그림 안 글자·숫자·기호 없음**(말은 페이지 말풍선으로 넣음).
+부별 표지 6장 + 부별 만화 4장 × 6부 = 30장. 모두 16:9, 16비트 RPG 픽셀아트, **그림 안 글자·숫자·기호 없음**(말은 페이지 말풍선으로 넣음).
 
 ## 쓰는 법
 
 1. **참고 그림을 같이 올립니다.** 캐릭터 팩(fruitfly-lab-expressions)에서 하루·시아·모아·박사 원형 그림을 한 장씩 첨부하고, 프롬프트 맨 앞에 "Keep each character identical to the attached reference sheets."가 들어가게 합니다. 시아·모아·박사는 아래에서 외모를 따로 적지 않았으니 참고 그림이 꼭 필요합니다.
 2. 아래 **공통 스타일**을 매번 프롬프트 앞에 붙이고, 장마다 **장면** 문단을 이어 붙입니다.
-3. 저장 이름: 표지 `images/cover.webp`, 만화 `images/comic/pN_cK_이름.webp`(N = 부, K = 1~4). 홈 썸네일은 표지를 960px 폭으로 줄여 `thumbs/haru_lab/ep07.webp`.
+3. 저장 이름: 표지 `images/cover_partN.webp`(960×540), 만화 `images/comic/pN_cK_이름.webp`(N = 부, K = 1~4). 홈 썸네일은 1부 표지를 960px 폭으로 `thumbs/haru_lab/ep08.webp`.
 
 ---
 
@@ -23,10 +23,33 @@ Absolutely no text, letters, numbers, math symbols, logos or watermarks anywhere
 
 ---
 
-## 표지 (`images/cover.webp`)
+## 부별 표지 6장 (`images/cover_part1.webp` ~ `cover_part6.webp`, 960×540)
 
+머리글 오른쪽에 들어가는 표지입니다(EP.04 2부 머리글 형식). 홈 썸네일 `thumbs/haru_lab/ep08.webp`는 1부 표지를 씁니다.
+
+**cover_part1**
 ```
-Wide establishing shot of Haru's 3D lab room: a large glowing cyan wireframe bowl-shaped surface floats above a cream floor grid with three colored axis arrows (orange-red, green pointing up, blue). A shiny gold ball rolls down the bowl along a zigzag dotted trail toward the bottom point. Haru stands in front pointing at the bowl with a cheerful smile. Sia and Moa stand on either side, one holding a compass, the other holding a stopwatch. In the background the Doctor holds up a stack of six task cards with pictograms (arrow, bowl, magnifying glass, ring fence, bumpy mountain, trophy). Adventurous title-screen mood.
+Title-screen illustration. A foggy grassy hill in Haru's 3D lab room. Sia holds a glowing pixel compass whose red needle points uphill. Haru points at a bold red arrow lying on a cream floor grid with orange-red, green (up) and blue axis arrows. In the corner the Doctor holds up a task card with a hill pictogram. Adventurous, curious mood.
+```
+**cover_part2**
+```
+Title-screen illustration. A giant glossy bowl; several colorful balls roll down its inside along dotted trails toward a gold bottom point, and one ball bounces out over the rim. Moa grins and points at the flying ball, Haru holds a stopwatch. Cream floor grid with orange-red, green (up) and blue axis arrows. Playful mood.
+```
+**cover_part3**
+```
+Title-screen illustration. A long narrow trough-shaped bowl: a red ball zigzags wall to wall while a blue ball goes straight to the gold bottom. Sia holds a glowing curved ruler with a bubble level, Haru beside her looks impressed. A yellow banana-shaped valley floats in the background. Cream floor grid with orange-red, green (up) and blue axes.
+```
+**cover_part4**
+```
+Title-screen illustration. A tilted wooden board with a purple glowing circular fence. Moa walks along the inside of the fence toward its highest point, where two glowing arrows (red and blue) stand parallel. Haru claps nearby. Cream floor grid with orange-red, green (up) and blue axes.
+```
+**cover_part5**
+```
+Title-screen illustration. A bumpy landscape with many hills and valleys; hundreds of tiny marbles rest in different valleys, and the two deepest valleys glow gold. Sia looks down thoughtfully, Haru holds an empty marble tray. A small glowing neuron model sits on a bench in the foreground. Cream floor grid with orange-red, green (up) and blue axes.
+```
+**cover_part6**
+```
+Title-screen illustration. A curved yellow banana-shaped valley race track: red, blue and purple balls race toward a gold goal flag. Sia (blue armband) and Moa (purple armband) cheer for their balls, Haru waves a starting flag, the Doctor stands as referee with a whistle and stopwatch. Six small pixel seals float in the sky like trophies. Festive tournament mood.
 ```
 
 ---
@@ -159,7 +182,7 @@ The race track and a bumpy mountain model both turn into cyan wireframe surfaces
 
 ## 점검
 
-- [ ] 25장 모두 글자·숫자·워터마크 없음 (생기면 다시 생성하거나 지움)
+- [ ] 30장 모두 글자·숫자·워터마크 없음 (생기면 다시 생성하거나 지움)
 - [ ] 하루 원형(분홍 생머리 + 남색 줄, 번 2개, 바보털, 파란 눈, 라벤더 후드티 + 흰 가운) 유지
 - [ ] 시아·모아·박사가 참고 그림과 같은 얼굴·옷
 - [ ] 마지막 장(c4)마다 축 색 x 주황빨강 · y 초록(위) · z 파랑
