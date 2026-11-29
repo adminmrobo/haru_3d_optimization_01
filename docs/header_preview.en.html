@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "header_preview.html", "en": "header_preview.en.html", "zh": "header_preview.zh.html", "ja": "header_preview.ja.html", "uz": "header_preview.uz.html", "ru": "header_preview.ru.html", "vi": "header_preview.vi.html"}, "cur": "en", "auto": true, "key": "haru_3d_optimization_01_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1"><title>EP.08 header preview</title><style>
+body{margin:0;background:#fff;color:#18202c;font:15px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.cap{margin:18px max(3vw,16px) 0;font:12px ui-monospace,Menlo,monospace;color:#e4572e}
+:root{--ink:#18202c;--mute:#6b7686;--line:#e3e8ef}
+header{padding:22px max(3vw,16px) 12px;border-bottom:1px solid var(--line)}
+header h1{margin:6px 0 2px;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.kick0{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#957cc9}
+.sub0{font:800 17px system-ui;color:#18202c;margin-bottom:8px}
+.lead0{margin:0 0 12px;color:var(--mute);max-width:56ch;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:center}
+.hero img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);display:block;background:#f5f7fa}
+.parts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.parts a,.parts span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;color:var(--ink);min-height:32px;display:inline-flex;align-items:center}
+.parts .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.parts .soon{color:var(--mute);border-style:dashed}
+.parts .lab{color:var(--mute)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero img{max-width:520px}}
+</style><link rel="alternate" hreflang="ko" href="header_preview.html"><link rel="alternate" hreflang="en" href="header_preview.en.html"><link rel="alternate" hreflang="zh-CN" href="header_preview.zh.html"><link rel="alternate" hreflang="ja" href="header_preview.ja.html"><link rel="alternate" hreflang="uz" href="header_preview.uz.html"><link rel="alternate" hreflang="ru" href="header_preview.ru.html"><link rel="alternate" hreflang="vi" href="header_preview.vi.html"><link rel="alternate" hreflang="x-default" href="header_preview.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<p class="cap">Part 1 page header (assumes Parts 1–1 are published)</p>
+<header>
+  <div class="hero"><div>
+  <div class="kick0">Haru's 3D Lab · EP.08</div>
+  <h1>Doctor's Assignment — Optimization Practice</h1>
+  <div class="sub0">Part 1 · Gradient Compass</div>
+  <p class="lead0">On a foggy hill, find the steepest direction by looking only at the ground under your feet. Sia measures the 360 directions one by one.</p>
+  <div class="parts"><span class="on">Part 1 · Gradient Compass</span><span class="soon">Part 2 · Rolling in a Bowl</span><span class="soon">Part 3 · Measuring Curvature</span><span class="soon">Part 4 · Inside the Fence</span><span class="soon">Part 5 · Bumpy Mountains</span><span class="soon">Part 6 · Optimizer Contest</span><a class="lab" href="https://adminmrobo.github.io/ahn_boat_lab_town/haru3d.html">Lab on 2F ↗</a></div>
+  </div><img src="../images/cover_part1.webp" alt="Pixel-art cover: Sia holds a glowing compass on a foggy hill while Haru points at a red gradient arrow on the grid floor" width="960" height="540"></div>
+</header>
+<p class="cap">Part 2 page header (assumes Parts 1–2 are published)</p>
+<header>
+  <div class="hero"><div>
+  <div class="kick0">Haru's 3D Lab · EP.08</div>
+  <h1>Doctor's Assignment — Optimization Practice</h1>
+  <div class="sub0">Part 2 · Rolling in a Bowl</div>
+  <p class="lead0">Roll the ball to the bottom of the bowl in as few steps as possible. Moa changes the step size across six settings.</p>
+  <div class="parts"><a href="../">Part 1 · Gradient Compass</a><span class="on">Part 2 · Rolling in a Bowl</span><span class="soon">Part 3 · Measuring Curvature</span><span class="soon">Part 4 · Inside the Fence</span><span class="soon">Part 5 · Bumpy Mountains</span><span class="soon">Part 6 · Optimizer Contest</span><a class="lab" href="https://adminmrobo.github.io/ahn_boat_lab_town/haru3d.html">Lab on 2F ↗</a></div>
+  </div><img src="../images/cover_part2.webp" alt="Colored balls roll down into a large bowl while one bounces out; Moa and Haru hold a stopwatch in pixel art" width="960" height="540"></div>
+</header>
+<p class="cap">Part 3 page header (assumes Parts 1–3 are published)</p>
+<header>
+  <div class="hero"><div>
+  <div class="kick0">Haru's 3D Lab · EP.08</div>
+  <h1>Doctor's Assignment — Optimization Practice</h1>
+  <div class="sub0">Part 3 · Measuring Curvature</div>
+  <p class="lead0">Remove the zigzag in a stretched bowl and a banana valley. Sia measures the curvature with the Hessian.</p>
+  <div class="parts"><a href="../">Part 1 · Gradient Compass</a><a href="../part2/">Part 2 · Rolling in a Bowl</a><span class="on">Part 3 · Measuring Curvature</span><span class="soon">Part 4 · Inside the Fence</span><span class="soon">Part 5 · Bumpy Mountains</span><span class="soon">Part 6 · Optimizer Contest</span><a class="lab" href="https://adminmrobo.github.io/ahn_boat_lab_town/haru3d.html">Lab on 2F ↗</a></div>
+  </div><img src="../images/cover_part3.webp" alt="A ball zigzagging down a stretched bowl next to one going straight down; Sia and Haru hold a curvature ruler in pixel art" width="960" height="540"></div>
+</header>
+<p class="cap">Part 4 page header (assumes Parts 1–4 are published)</p>
+<header>
+  <div class="hero"><div>
+  <div class="kick0">Haru's 3D Lab · EP.08</div>
+  <h1>Doctor's Assignment — Optimization Practice</h1>
+  <div class="sub0">Part 4 · Inside the Fence</div>
+  <p class="lead0">Find the highest point without leaving the circular fence. Moa solves it with Lagrange multipliers.</p>
+  <div class="parts"><a href="../">Part 1 · Gradient Compass</a><a href="../part2/">Part 2 · Rolling in a Bowl</a><a href="../part3/">Part 3 · Measuring Curvature</a><span class="on">Part 4 · Inside the Fence</span><span class="soon">Part 5 · Bumpy Mountains</span><span class="soon">Part 6 · Optimizer Contest</span><a class="lab" href="https://adminmrobo.github.io/ahn_boat_lab_town/haru3d.html">Lab on 2F ↗</a></div>
+  </div><img src="../images/cover_part4.webp" alt="Pixel-art cover: Moa climbs a circular fence on a tilted plate while Haru points at two aligned arrows at the top" width="960" height="540"></div>
+</header>
+<p class="cap">Part 5 page header (assumes Parts 1–5 are published)</p>
+<header>
+  <div class="hero"><div>
+  <div class="kick0">Haru's 3D Lab · EP.08</div>
+  <h1>Doctor's Assignment — Optimization Practice</h1>
+  <div class="sub0">Part 5 · Bumpy Mountains</div>
+  <p class="lead0">One neuron must be matched, but there are several valleys. Sia rolls from 400 starting points.</p>
+  <div class="parts"><a href="../">Part 1 · Gradient Compass</a><a href="../part2/">Part 2 · Rolling in a Bowl</a><a href="../part3/">Part 3 · Measuring Curvature</a><a href="../part4/">Part 4 · Inside the Fence</a><span class="on">Part 5 · Bumpy Mountains</span><span class="soon">Part 6 · Optimizer Contest</span><a class="lab" href="https://adminmrobo.github.io/ahn_boat_lab_town/haru3d.html">Lab on 2F ↗</a></div>
+  </div><img src="../images/cover_part5.webp" alt="Pixel-art cover: small marbles scattered and stopped across an uneven landscape of several valleys while Sia and Haru look down" width="960" height="540"></div>
+</header>
+<p class="cap">Part 6 page header (assumes Parts 1–6 are published)</p>
+<header>
+  <div class="hero"><div>
+  <div class="kick0">Haru's 3D Lab · EP.08</div>
+  <h1>Doctor's Assignment — Optimization Practice</h1>
+  <div class="sub0">Part 6 · Optimizer Contest</div>
+  <p class="lead0">Team Sia and Team Moa race on the banana valley and bumpy mountains. The Doctor is the judge.</p>
+  <div class="parts"><a href="../">Part 1 · Gradient Compass</a><a href="../part2/">Part 2 · Rolling in a Bowl</a><a href="../part3/">Part 3 · Measuring Curvature</a><a href="../part4/">Part 4 · Inside the Fence</a><a href="../part5/">Part 5 · Bumpy Mountains</a><span class="on">Part 6 · Optimizer Contest</span><a class="lab" href="https://adminmrobo.github.io/ahn_boat_lab_town/haru3d.html">Lab on 2F ↗</a></div>
+  </div><img src="../images/cover_part6.webp" alt="Red, blue, and purple balls race along a banana-shaped valley course; Sia and Moa cheer while the Doctor holds a stopwatch in pixel art" width="960" height="540"></div>
+</header>
+</body></html>
